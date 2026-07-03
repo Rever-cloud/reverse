@@ -12,4 +12,9 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Override the package's default Cloudflare Workers target so the build
+  // produces a standalone Node server (needed for Railway / any plain Node host).
+  nitro: {
+    preset: "node-server",
+  },
 });
